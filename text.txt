@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر نجوم MR</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #00d4ff;
+    }
+    .product {
+      background: #222;
+      border-radius: 15px;
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    button {
+      background: #00d4ff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #00aacc;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌟 متجر نجوم MR 🌟</h1>
+
+  <div class="product">
+    <h2>💎 منتج 1</h2>
+    <p>وصف قصير للمنتج الأول.</p>
+    <button onclick="buy('منتج 1')">شراء</button>
+  </div>
+
+  <div class="product">
+    <h2>🔥 منتج 2</h2>
+    <p>وصف قصير للمنتج الثاني.</p>
+    <button onclick="buy('منتج 2')">شراء</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand(); // يخلي الصفحة تاخذ حجم كامل داخل تليجرام
+
+    function buy(product) {
+      tg.sendData(product); // يرسل اسم المنتج للبوت
+      alert("✅ تم اختيار " + product);
+    }
+  </script>
+</body>
+</html>
